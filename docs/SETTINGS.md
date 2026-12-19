@@ -1590,7 +1590,7 @@ Turing and AMD the setting does nothing.
 
 | Setting | Default | |
 | --- | --- | --- |
-| `MAYA_DS4_Q8MV_TC` | off (0) | `1`: Q8_0 GEMVs of 3 to 16 columns on the tensor cores (the same bits); `2`: two columns too (no faster on an RTX 3090) |
+| `MAYA_DS4_Q8MV_TC` | off (0) upstream; on in this fork (default 1 on sm_80+) | `1`: Q8_0 GEMVs of 3 to 16 columns on the tensor cores (the same bits); `2`: two columns too (no faster on an RTX 3090) |
 
 ## DeepSeek: BF16 GEMVs - rows a warp, and the tensor cores
 
