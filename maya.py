@@ -16428,7 +16428,9 @@ def set_up_nemochonk(a, prev: dict) -> Path | None:
     if not kv_given and str(prev_kv).lower() in ("q8", "q8_0", "int8"):
         ok("KV cache switched from Q8 to AUTO (F16 up to 512K, then Q8; pass --kv q8 to force Q8)")
     draft_given = getattr(a, "drafting", None)
-    drafting = draft_given if draft_given in ("auto", "mtp", "off") else nemochonk_default_drafting(pc)
+    prev_draft = inst.get("drafting")
+    drafting = draft_given if draft_given in ("auto", "mtp", "off") else (
+        prev_draft if prev_draft in ("auto", "mtp", "off") else nemochonk_default_drafting(pc))
     kv_gib = nemochonk_kv_bytes(ctx, kv) / (1 << 30)
     ok(f"model: {Q.shown('nemochonk', key)} ({context_label(ctx)}, {kv.upper()} cache ~{kv_gib:.2f} GiB, drafting {drafting})")
     ok(f"model folder: {d}")
