@@ -6128,7 +6128,7 @@ struct Model::Impl {
             cores.emplace_back();
             for (const os::Core& c : n) cores.back().push_back(c.cpus[0]);
         }
-        NH = file_experts ? 1 : (int) std::min<size_t>(2, cores.size());
+        NH = file_experts ? 1 : (int) std::min<size_t>(cores.size() == 4 ? 4 : 2, cores.size());
         if (!file_experts) if (const char* v = std::getenv("DS4_COPY_NUMA"))
             NH = std::max(1, std::min(kMaxNH, std::atoi(v)));
         if (NH > 1 && (g.ff % 128 != 0 || (g.dim / NH) % 128 != 0)) NH = 1;
@@ -10664,7 +10664,7 @@ struct Model::Impl {
             }
         }
         // NUMA parts: whole rows of each matrix, so any row count the nodes divide
-        int nh = (int) std::min<size_t>(2, std::max<size_t>(1, cores.size()));
+        int nh = (int) std::min<size_t>(cores.size() == 4 ? 4 : 2, std::max<size_t>(1, cores.size()));
         if (const char* v = std::getenv("DS4_COPY_NUMA"))   // (0 / 1: one part; 2-4: that many, a node each; more
             nh = std::max(1, std::min(kMaxNH, std::atoi(v)));   // than the host's nodes: a test on fewer)
         if (g.ff % nh != 0 || g.dim % nh != 0) nh = 1;
